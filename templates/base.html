@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Management</title>
+
+    <style>
+
+        body{
+            font-size: 20px;
+            font-family: Arial;
+            margin:0;
+            background:#f4f4f4;
+        }
+
+        nav{
+            background:#333;
+            padding:15px;
+        }
+
+        nav a{
+            color:white;
+            margin-right:20px;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .container{
+            padding:30px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th, td{
+            padding:10px;
+            border:1px solid #ddd;
+        }
+
+        th{
+            background:#444;
+            color:white;
+        }
+
+        button{
+            padding:8px 15px;
+            background:#2c7be5;
+            border:none;
+            color:white;
+            cursor:pointer;
+        }
+
+        input, select{
+            padding:8px;
+            width:100%;
+            margin-bottom:10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+<a href="/rooms/">Rooms</a>
+{% if user.role != 'guest' %}
+<a href="/guests/">Guests</a>
+{% endif %}
+<a href="/reservations/">Reservations</a>
+<a href="/logout/">Logout</a>
+
+</nav>
+
+<div class="container">
+
+{% block content %}
+{% endblock %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Create Room</h2>
+
+<form method="post">
+
+{% csrf_token %}
+
+<label>Room Number</label>
+<input type="text" name="room_number">
+
+<label>Room Type</label>
+<input type="text" name="room_type">
+
+<label>Capacity</label>
+<input type="number" name="capacity">
+
+<label>Price per night</label>
+<input type="number" name="price_per_night">
+
+<button type="submit">Save</button>
+
+</form>
+
+{% endblock %}

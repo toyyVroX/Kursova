@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Rooms</h2>
+
+{% if user.role != 'guest' %}
+<a href="/rooms/create/">
+<button>Create Room</button>
+</a>
+{% endif %}
+
+<br><br>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Room Number</th>
+<th>Type</th>
+<th>Capacity</th>
+<th>Price</th>
+</tr>
+
+{% for room in rooms %}
+
+<tr>
+<td>{{room.id}}</td>
+<td>{{room.room_number}}</td>
+<td>{{room.room_type}}</td>
+<td>{{room.capacity}}</td>
+<td>{{room.price_per_night}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

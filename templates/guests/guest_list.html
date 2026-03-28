@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Guests</h2>
+
+{% if user.role != 'guest' %}
+<a href="/guests/create/">
+<button>Create Guest</button>
+</a>
+{% endif %}
+
+<br><br>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Username</th>
+<th>Phone</th>
+</tr>
+
+{% for guest in guests %}
+
+<tr>
+<td>{{guest.id}}</td>
+<td>{{guest.username}}</td>
+<td>{{guest.phone}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

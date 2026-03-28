@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Create Reservation</h2>
+
+<form method="post">
+
+{% csrf_token %}
+
+<label>Guest</label>
+
+<select name="guest">
+{% for g in guests %}
+<option value="{{g.id}}">{{g.username}}</option>
+{% endfor %}
+</select>
+
+<label>Room</label>
+
+<select name="room">
+{% for r in rooms %}
+<option value="{{r.id}}">{{r.room_number}}</option>
+{% endfor %}
+</select>
+
+<label>Check In</label>
+<input type="date" name="check_in">
+
+<label>Check Out</label>
+<input type="date" name="check_out">
+
+<button type="submit">Create</button>
+
+</form>
+
+{% endblock %}
